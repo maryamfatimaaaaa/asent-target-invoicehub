@@ -13,7 +13,7 @@
     "PERSISTENCE_WRITE:none"
   ],
   "approved_requirements": [
-    "pypdf==6.19.0"
+    "pypdf==6.21.4"
   ],
   "denied_packages": [
     {"name": "pypdf2", "reason": "unmaintained predecessor of pypdf (merged back into pypdf); use pypdf"},
