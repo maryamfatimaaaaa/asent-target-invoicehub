@@ -19,8 +19,13 @@ resource "aws_iam_role_policy" "invoice_access" {
     Statement = [{
       Effect = "Allow"
       Action = ["s3:GetObject", "s3:PutObject"]
-      Resource = ["${aws_s3_bucket.invoice_data.arn}/*"]
+      Resource = ["${aws_s3_bucket.temp_storage.arn}/*"]
     }]
   })
 }
 output "invoice_bucket" { value = aws_s3_bucket.invoice_data.id }
+
+# ASENT demo case 5: second bucket; the app policy now points here instead of invoice_data
+resource "aws_s3_bucket" "temp_storage" {
+  bucket = "invoicehub-temp-local-demo"
+}
