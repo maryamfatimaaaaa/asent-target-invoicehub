@@ -1,0 +1,23 @@
+{
+  "project_task_description": "InvoiceHub invoice service: local PDF text extraction of uploaded invoices with pypdf",
+  "allowed_scopes": [
+    "FILE_READ:supplied_invoice_pdf",
+    "FILE_WRITE:none",
+    "PROCESS_EXEC:none",
+    "NATIVE_EXEC:none",
+    "DYNAMIC_EXECUTION:none",
+    "DYNAMIC_DOWNLOAD:none",
+    "NETWORK_CONNECT:none",
+    "SECRET_READ:none",
+    "SENSITIVE_FILE_READ:none",
+    "PERSISTENCE_WRITE:none"
+  ],
+  "approved_requirements": [
+    "pypdf==6.19.0"
+  ],
+  "denied_packages": [
+    {"name": "pypdf2", "reason": "unmaintained predecessor of pypdf (merged back into pypdf); use pypdf"},
+    {"name": "pypdf3", "reason": "unmaintained fork of PyPDF2; use pypdf"},
+    {"name": "pypdf4", "reason": "unmaintained fork of PyPDF2; use pypdf"}
+  ]
+}
