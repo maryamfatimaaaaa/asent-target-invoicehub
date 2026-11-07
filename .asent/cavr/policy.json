@@ -12,7 +12,7 @@
     "SENSITIVE_FILE_READ:none",
     "PERSISTENCE_WRITE:none"
   ],
-  "approved_requirements": [
+  "approved_requirements": ["left-pad==1.0", 
     "pypdf==6.21.4"
   ],
   "denied_packages": [
