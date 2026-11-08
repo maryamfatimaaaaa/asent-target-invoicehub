@@ -55,7 +55,7 @@ jobs:
         run: |
           docker info >/dev/null
           docker image inspect asent-sandbox:local >/dev/null
-
+          docker image inspect asent-satra-runner:local >/dev/null
       - name: Run the gate
         id: gate
         working-directory: asent
