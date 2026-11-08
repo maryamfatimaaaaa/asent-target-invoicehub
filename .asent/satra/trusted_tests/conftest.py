@@ -1,6 +1,8 @@
 """Fixtures for the trusted InvoiceHub tests.
 
-SATRA copies this directory to <project>/asent_assurance/, so parents[1] is the project root.
+SATRA runs this suite from the read-only /trusted/asent_assurance/, so parents[1] is /trusted.
+fixtures/ is provided there from the base commit at /trusted/fixtures/ through SATRA trusted_data
+in .asent/config.json.
 """
 from pathlib import Path
 
