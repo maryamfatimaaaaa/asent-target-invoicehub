@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/asent-check.sh\"",
+            "timeout": 300,
+            "onFailure": "block",
+            "statusMessage": "ASENT CAVR: checking package installs"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "asent"
+  ]
+}
