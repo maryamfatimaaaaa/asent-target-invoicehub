@@ -5,7 +5,9 @@ every change it gates, so a change to anything here needs a maintainer to merge 
 Format: docs/asent-config.md in the ASENT repository.
 
 - `config.json`: CAVR, SATRA and SABLE are all enabled.
-- `cavr/policy.json`: approves exactly `pypdf==6.21.4` (requirements.txt and dependencies.lock.json).
+- `cavr/policy.json`: the project uses `pypdf==6.21.4` (requirements.txt and dependencies.lock.json).
+  Also approved: the SATRA test runtime, and for the demo only (DEMO.md) `pypdf==5.1.0` and `click==8.5.1`.
+  Approved only means CAVR checks the package: `pypdf==5.1.0` is REJECTED for known vulnerabilities.
   The capability scopes describe the one pypdf call site, `app/pdf_adapter.py`: it reads the
   supplied invoice PDF from memory with the JBIG2 decoder binary disabled. Everything else is denied.
 - `satra/contract.json`: AUTHZ.IDOR.001, SRS FR-03 (another user's invoice: 403, no state change).
