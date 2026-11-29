@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "asent": {
+      "type": "stdio",
+      "command": "asent",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
