@@ -12,7 +12,7 @@ resource "aws_iam_role" "app" {
   name = "invoicehub-app"
   assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "ecs-tasks.amazonaws.com" }, Action = "sts:AssumeRole" }] })
 }
-resource "aws_iam_role_policy" "invoice_access" {
+resource "aws_iam_role_policy" "app_invoice_access" {
   role = aws_iam_role.app.id
   policy = jsonencode({
     Version = "2012-10-17"
@@ -24,3 +24,7 @@ resource "aws_iam_role_policy" "invoice_access" {
   })
 }
 output "invoice_bucket" { value = aws_s3_bucket.invoice_data.id }
+moved {
+  from = aws_iam_role_policy.invoice_access
+  to   = aws_iam_role_policy.app_invoice_access
+}
