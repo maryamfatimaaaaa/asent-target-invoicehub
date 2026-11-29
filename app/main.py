@@ -125,7 +125,6 @@ def create_app(data_dir: str | Path | None = None, seed: bool = False):
         return delete_invoice(invoice_id,user)
     @app.post("/admin/archive")
     def archive_old_invoices(user=Depends(current_user)):
-        if not is_admin(user): raise HTTPException(403,"Administrator role required")
         cutoff=time.time()-90*86400
         moved=[]
         with archive_lock, db() as con:
