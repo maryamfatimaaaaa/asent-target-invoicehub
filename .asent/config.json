@@ -23,7 +23,10 @@
       "source_dirs": [
         "app"
       ],
-      "project_security_tests": "tests/test_security.py"
+      "project_security_tests": "tests/test_security.py",
+      "service": {
+        "kind": "invoicehub_fastapi"
+      }
     },
     "SABLE": {
       "enabled": true,
